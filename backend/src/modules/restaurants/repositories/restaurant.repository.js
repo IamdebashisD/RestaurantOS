@@ -9,14 +9,14 @@ export async function findRestaurantById(restaurantId, session = null) {
     const query = Restaurant.findById(restaurantId)
     if (session) query.session(session)
 
-    return query
+    return query.exec()
 }
 
 export async function findRestaurantBySlug(slug, session = null) {
     const query = Restaurant.findOne({ slug })
     if (session) query.session(session)
 
-    return query
+    return query.exec()
 }
 
 export async function updateRestaurantById(restaurantId, updateData) {
@@ -28,7 +28,7 @@ export async function updateRestaurantById(restaurantId, updateData) {
             returnDocument: "after", 
             runValidators: true 
         }
-    )
+    ).exec()
 }
 
 export async function deactivateRestaurantById(restaurantId) {
@@ -43,5 +43,5 @@ export async function deactivateRestaurantById(restaurantId) {
             returnDocument: "after", 
             runValidators: true 
         } 
-    )
+    ).exec()
 }
