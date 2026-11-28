@@ -80,8 +80,9 @@ const WORKFLOW_STEPS = [
 export default function LandingPage() {
     const { user, activeRestaurant } = useAuth()
 
-    const consolePath = activeRestaurant?._id
-        ? `/dashboard/${activeRestaurant._id}`
+    const resolvedRestaurantId = activeRestaurant?.id || activeRestaurant?._id
+    const consolePath = resolvedRestaurantId
+        ? `/dashboard/${resolvedRestaurantId}`
         : "/dashboard"
 
 
