@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 // ⚡ Pulling down clear semantic indicators from Lucide (User icon added for Name)
 import { User, Mail, Lock, Eye, EyeOff } from "lucide-react" 
 import { Button } from "../../../components/ui/button"
@@ -19,6 +19,8 @@ export default function SignupPage() {
 	const [errorMessage, setErrorMessage] = useState(null)
 	const [showPassword, setShowPassword] = useState(false)
 
+    const navigate = useNavigate()
+
     const handleInputChange = (e) => {
         const { name, value } = e.target
         setFormData((prev) => ({ ...prev, [name]: value }))
@@ -34,11 +36,12 @@ export default function SignupPage() {
 
             console.log("🟢 [Registration Success] Backend user built:", response.data)
             alert("Registration Successful! Please check your email sandbox for the activation link. 📧")
+            navigate('/signin', { replace: true })
         } catch (error) {
             let backendMessage
             console.error("❌ [Registration Failure] Axios error caught:", error)
             backendMessage = error.response?.data?.message || "Connection to registration server failed."
-            if (error.response?.data?.errors.password){
+            if (error.response?.data?.errors?.password){
                 backendMessage = error.response?.data?.errors.password
             }
             setErrorMessage(backendMessage)

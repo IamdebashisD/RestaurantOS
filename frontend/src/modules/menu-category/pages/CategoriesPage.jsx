@@ -28,7 +28,7 @@ export default function CategoriesPage() {
     const [editingCategory, setEditingCategory] = useState(false)
     const [processingId, setProcessingId] = useState(null)
 
-    const isManagementTier = ["OWNER", "MANAGER"].includes(user?.role.toUpperCase())
+    const isManagementTier = ["OWNER", "MANAGER"].includes(user?.role?.toUpperCase())
 
     const fetchCategoriesCatalog = useCallback(async () => {
         setIsLoading(true)
