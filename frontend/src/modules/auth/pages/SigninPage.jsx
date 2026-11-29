@@ -58,7 +58,8 @@ export default function SigninPage() {
 		} catch (error) {
 			console.error("❌ Raw Axios Error Object:", error)
 			const backendMessage = 
-				error?.response?.data?.message || 
+				error?.response?.data?.message ||
+				error?.message || 
 				"Connection to authentication server failed."
 
 			console.log(backendMessage)
