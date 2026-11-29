@@ -130,3 +130,16 @@
     color-scheme: dark;
   }
 }
+
+@keyframes premium-dash-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-premium-spin {
+  animation: premium-dash-spin 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
