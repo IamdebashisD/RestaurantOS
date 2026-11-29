@@ -1,4 +1,4 @@
-export default function Loader() {
+export default function Loader({ message }) {
     return (
         <div className="space-y-8 select-none w-full relative min-h-[60vh] flex flex-col justify-center">
             
@@ -12,7 +12,7 @@ export default function Loader() {
                     <div className="w-10 h-10 border-4 border-neutral-800 border-t-emerald-500 rounded-xl animate-premium-spin shadow-lg shadow-emerald-950/20" />
                 </div>
                 <span className="text-[10px] font-mono font-black text-neutral-500 uppercase tracking-widest animate-pulse">
-                    Loading Systems...
+                    {message}
                 </span>
             </div>
 

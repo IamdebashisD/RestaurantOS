@@ -1,5 +1,6 @@
 import { Navigate, Outlet } from "react-router"
 import { useAuth } from "../context/AuthContext"
+import Loader from "../../../components/ui/Loader"
 
 
 export default function ProtectedRoute() {
@@ -8,9 +9,7 @@ export default function ProtectedRoute() {
     // 🔄 Renders a clean loading spinner frame while validating your secure session cookies
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#09090b] flex items-center justify-center text-emerald-500 font-medium">
-                Validating Security Terminal...
-            </div>
+            <Loader message={"Validating Security Terminal..."}/>
         )
     }
 

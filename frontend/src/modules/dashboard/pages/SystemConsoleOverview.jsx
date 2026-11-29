@@ -18,6 +18,7 @@ import {
     BarChart3,
     Bell,
 } from "lucide-react"
+import Loader from "../../../components/ui/Loader"
 import { useAuth } from "../../../modules/auth/context/AuthContext"
 import { api } from "../../../lib/axios.js"
 
@@ -169,9 +170,7 @@ export default function SystemConsoleOverview() {
 
     if (isLoading) {
         return (
-            <div className="text-center py-32 text-neutral-500 font-mono text-xs animate-pulse select-none">
-                Aggregating Terminal Operational Metrics...
-            </div>
+            <Loader message={"Aggregating Terminal Operational Metrics..."}/>
         )
     }
 
