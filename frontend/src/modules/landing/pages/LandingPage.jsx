@@ -14,9 +14,12 @@ import {
     Activity,
     ShieldCheck,
     Sparkles,
-    Building2
+    Building2,
+    Sun,
+    Moon
 } from "lucide-react"
 import { useAuth } from "../../auth/context/AuthContext.jsx"
+import { useTheme } from "../../../context/ThemeContext.jsx"
 import { Button } from "../../../components/ui/button"
 
 
@@ -79,6 +82,7 @@ const WORKFLOW_STEPS = [
 
 export default function LandingPage() {
     const { user, activeRestaurant } = useAuth()
+    const { theme, toggleTheme } = useTheme()
 
     const resolvedRestaurantId = activeRestaurant?.id || activeRestaurant?._id
     const consolePath = resolvedRestaurantId
@@ -116,6 +120,20 @@ export default function LandingPage() {
                     </nav>
 
                     <div className="flex items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            aria-label="Toggle color theme"
+                            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                            className="p-2 rounded-xl border border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                        >
+                            {theme === "dark" ? (
+                                <Sun className="w-4 h-4 text-amber-400" />
+                            ) : (
+                                <Moon className="w-4 h-4" />
+                            )}
+                        </button>
+                        
                         {user ? (
                             <Link to={consolePath}>
                                 <Button className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl px-4 py-2 text-xs inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-950/30">

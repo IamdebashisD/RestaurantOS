@@ -122,13 +122,122 @@
     @apply border-border outline-ring/50;
   }
   body {
-    background-color: #09090b !important;
-    color: #f8fafc !important;
+    background-color: #09090b;
+    color: #f8fafc;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  html.light body {
+    background-color: #f8fafc;
+    color: #0f172a;
   }
   html {
     @apply font-sans;
     color-scheme: dark;
   }
+  html.light {
+    color-scheme: light;
+  }
+}
+
+/* ===================================================================== */
+/* ☀️ GLOBAL LIGHT THEME SURFACE & CONTRAST OVERRIDES (ZERO JSX EDITS)   */
+/* ===================================================================== */
+html.light .bg-\[\#09090b\],
+html.light .bg-\[\#09090b\]\/80 {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-neutral-950,
+html.light .bg-neutral-950\/80,
+html.light .bg-neutral-950\/70,
+html.light .bg-neutral-950\/50,
+html.light .bg-neutral-950\/40 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-neutral-900,
+html.light .bg-neutral-900\/80,
+html.light .bg-neutral-900\/70,
+html.light .bg-neutral-900\/60,
+html.light .bg-neutral-900\/50,
+html.light .bg-neutral-900\/40,
+html.light .bg-neutral-900\/20,
+html.light .bg-neutral-900\/10 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-neutral-800,
+html.light .bg-neutral-800\/60,
+html.light .hover\:bg-neutral-800:hover,
+html.light .hover\:bg-neutral-800\/60:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .border-neutral-900,
+html.light .border-neutral-800,
+html.light .border-neutral-800\/80,
+html.light .border-neutral-800\/60,
+html.light .border-neutral-800\/40,
+html.light .border-neutral-700 {
+  border-color: #e2e8f0 !important;
+}
+
+/* ------------------- */
+html.light .text-white,
+html.light .text-neutral-100,
+html.light .text-neutral-200,
+html.light .hover\:text-white:hover,
+html.light .hover\:text-neutral-200:hover,
+html.light .hover\:text-neutral-300:hover {
+  color: #0f172a !important;
+}
+/* ------------------ */
+
+/* Soften bright amber text (e.g., Stock Valuation) for crisp Light Mode readability */
+html.light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html.light .text-neutral-300 {
+  color: #334155 !important;
+}
+
+html.light .text-neutral-400 {
+  color: #475569 !important;
+}
+
+html.light .text-neutral-500,
+html.light .text-neutral-600 {
+  color: #64748b !important;
+}
+
+/* Preserve white text inside solid emerald & destructive buttons/badges */
+html.light .bg-emerald-600,
+html.light .bg-emerald-600 *,
+html.light .bg-emerald-500,
+html.light .bg-emerald-500 *,
+html.light .bg-red-600,
+html.light .bg-red-600 * {
+  color: #ffffff !important;
+}
+
+/* Soften emerald & status tint pills in Light Mode */
+html.light .bg-emerald-950\/40,
+html.light .bg-emerald-950\/30,
+html.light .bg-emerald-950\/20 {
+  background-color: #ecfdf5 !important;
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html.light .border-emerald-900\/40,
+html.light .border-emerald-900\/30,
+html.light .border-emerald-800\/50,
+html.light .border-emerald-800\/40 {
+  border-color: #a7f3d0 !important;
 }
 
 @keyframes premium-dash-spin {
