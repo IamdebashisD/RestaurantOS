@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react"
 import { Link, Outlet, useNavigate, useLocation, useParams } from "react-router"
 import { useAuth } from "../../auth/context/AuthContext"
+import { useTheme } from "../../../context/ThemeContext"
 import {
     LayoutDashboard,
     UtensilsCrossed,
@@ -21,11 +22,14 @@ import {
     ShoppingBag,
     BarChart3,
     Bell,
+    Sun,
+    Moon
 } from "lucide-react"
 import { api } from "../../../lib/axios"
 
 export default function DashboardLayout() {
     const { user, setUser, activeRestaurant } = useAuth()
+    const { theme, toggleTheme } = useTheme()
     console.log("=====",activeRestaurant)
     const navigate = useNavigate()
     const location = useLocation()
@@ -178,7 +182,23 @@ export default function DashboardLayout() {
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         <h2 className="text-sm font-medium text-neutral-400">Terminal Operational Node Active</h2>
                     </div>
-                    <div className="text-xs font-mono text-neutral-600">v1.0.0-beta</div>
+                    <div className="flex items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            aria-label="Toggle color theme"
+                            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                            className="p-2 rounded-xl border border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                        >
+                            {theme === "dark" ? (
+                                <Sun className="w-4 h-4 text-amber-400" />
+                            ) : (
+                                <Moon className="w-4 h-4" />
+                            )}
+                        </button>
+
+                        <div className="text-xs font-mono text-neutral-600">v1.0.0-beta</div>
+                    </div>
                 </header>
 
                 {/* Asynchronous Child Component Page View Container Portal */}
