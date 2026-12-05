@@ -252,3 +252,38 @@ html.light .border-emerald-800\/40 {
 .animate-premium-spin {
   animation: premium-dash-spin 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
+
+
+@keyframes aurora-wave-primary {
+  0% {
+    transform: translate(-12%, -6%) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translate(12%, 6%) rotate(6deg) scale(1.08);
+  }
+  100% {
+    transform: translate(-12%, -6%) rotate(-6deg) scale(1);
+  }
+}
+
+@keyframes aurora-wave-secondary {
+  0% {
+    transform: translate(10%, 8%) rotate(8deg) scale(1.05);
+  }
+  50% {
+    transform: translate(-10%, -5%) rotate(-4deg) scale(0.96);
+  }
+  100% {
+    transform: translate(10%, 8%) rotate(8deg) scale(1.05);
+  }
+}
+
+.animate-aurora-primary {
+  animation: aurora-wave-primary 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-secondary {
+  animation: aurora-wave-secondary 20s ease-in-out infinite;
+  will-change: transform;
+}

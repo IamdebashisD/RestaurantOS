@@ -133,7 +133,7 @@ export default function LandingPage() {
                                 <Moon className="w-4 h-4" />
                             )}
                         </button>
-                        
+
                         {user ? (
                             <Link to={consolePath}>
                                 <Button className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl px-4 py-2 text-xs inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-950/30">
@@ -165,7 +165,24 @@ export default function LandingPage() {
 
                 {/* HERO SECTION */}
                 <section className="relative overflow-hidden border-b border-neutral-800/60">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.12),transparent_55%)] pointer-events-none" />
+                    {/* 🌌 ORGANIC MULTI-LAYER EMERALD AURORA WASH */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 overflow-hidden"
+                    >
+                        <div
+                            className="absolute -top-36 left-1/2 -translate-x-1/2 w-275 h-115 rounded-[100%] blur-[130px] opacity-30 animate-aurora-primary"
+                            style={{
+                                background: "linear-gradient(120deg, #064e3b 0%, #10b981 50%, #047857 100%)"
+                            }}
+                        />
+                        <div
+                            className="absolute -bottom-32 left-1/3 w-225 h-95 rounded-[100%] blur-[140px] opacity-20 animate-aurora-secondary"
+                            style={{
+                                background: "linear-gradient(240deg, #065f46 0%, #0d9488 50%, #022c22 100%)"
+                            }}
+                        />
+                    </div>
 
                     <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative">
                         <div className="lg:col-span-7 space-y-6">
