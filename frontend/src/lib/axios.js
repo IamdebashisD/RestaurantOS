@@ -14,10 +14,14 @@ api.interceptors.response.use(
     (response) => response,
     async (error) => {
         const config = error.config
-        if (!error.response && config && !config._retried) {
-            config._retried = true
-            await new Promise((resolve) => setTimeout(resolve, 1000))
-            return api(config)
+        if (!error.response && config) {
+            config._retryCount = config._retryCount || 0
+            if (config._retryCount < 3) {
+                config._retryCount += 1
+                const delayMs = config._retryCount * 1500
+                await new Promise((resolve) => setTimeout(resolve, delayMs))
+                return api(config)
+            }
         }
 
         return Promise.reject(error)
