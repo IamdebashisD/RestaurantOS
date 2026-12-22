@@ -7,15 +7,25 @@ import morgan from 'morgan'
 import rootRouter from './modules/routes.js'
 import ApiError from './utils/api-error.js'
 import { errorHandler } from './middlewares/errorHandler.js'
+import { env } from './config/env.js'
 
 
 export function app() {
     const app = express()
 
+    // Trust Render/cloud reverse proxy so secure HTTPS cookies work reliably
+    app.set("trust proxy", 1)
+
+
     app.use(helmet())
+
+    const allowedOrigins = (env.frontendUrl || "http://localhost:5173")
+        .split(",")
+        .map((origin) => origin.trim())
+
     // FIXED: Production-Grade CORS Integration Engine
     app.use(cors({
-        origin: "http://localhost:5173",
+        origin: allowedOrigins,
         credentials: true,
         methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
         allowedHeaders: ["Content-Type", "Authorization"]
