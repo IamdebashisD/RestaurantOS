@@ -33,7 +33,7 @@ export const signinController = catchAsync(async (req, res, next) => {
     res.cookie("accessToken", result.token, {
         httpOnly: true,
         secure: isProd,
-        sameSite: "lax",
+        sameSite: isProd ? "none" : "lax",
         maxAge: 1000 * 60 * 60, // 1 hour
     })
 
@@ -41,7 +41,7 @@ export const signinController = catchAsync(async (req, res, next) => {
     res.cookie("refreshToken", result.refreshToken, {
         httpOnly: true,
         secure: isProd,
-        sameSite: "lax",
+        sameSite: isProd ? "none" : "lax",
         maxAge: sevenDaysInMs, // 7 days
     })
 
@@ -70,13 +70,13 @@ export const signoutController = catchAsync(async (req, res, next) => {
     res.clearCookie("accessToken", {
         httpOnly: true,
         secure: isProd,
-        sameSite: "lax"
+        sameSite: isProd ? "none" : "lax"
     })
 
     res.clearCookie("refreshToken", {
         httpOnly: true,
         secure: isProd,
-        sameSite: "lax"
+        sameSite: isProd ? "none" : "lax"
     })
 
     return ApiResponse.success(res, {
