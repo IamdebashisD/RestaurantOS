@@ -33,9 +33,9 @@ api.interceptors.response.use(
         const config = error.config
         if (!error.response && config) {
             config._retryCount = config._retryCount || 0
-            if (config._retryCount < 3) {
+            if (config._retryCount < 4) {
                 config._retryCount += 1
-                const delayMs = config._retryCount * 1500
+                const delayMs = config._retryCount * 600
                 await new Promise((resolve) => setTimeout(resolve, delayMs))
                 return api(config)
             }
