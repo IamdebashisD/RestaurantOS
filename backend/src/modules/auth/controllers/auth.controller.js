@@ -34,7 +34,7 @@ export const signinController = catchAsync(async (req, res, next) => {
         httpOnly: true,
         secure: isProd,
         sameSite: isProd ? "none" : "lax",
-        maxAge: 1000 * 60 * 60, // 1 hour
+        maxAge: 1000 * 60 * 60 * 24, // 24 hours
     })
 
     // 3. Drop the long-lived 7-day Refresh Token Cookie
