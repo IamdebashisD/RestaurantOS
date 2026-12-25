@@ -14,7 +14,8 @@ export const createPaymentController = catchAsync(async (req, res) => {
         invoiceId,
         method,
         transactionId,
-        gatewayMetadata
+        gatewayMetadata,
+        recipientId: req.user.id ?? req.user._id
     })
 
     return ApiResponse.created(res, {

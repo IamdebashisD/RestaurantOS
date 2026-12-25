@@ -17,6 +17,7 @@ import {
 import { findInvoiceById, updateInvoiceById } from "../../invoices/repositories/invoice.repository.js"
 import { findOrderById, updateOrderById } from "../../orders/repositories/order.repository.js"
 import { updateTableById } from "../../restaurant-tables/repositories/restaurant-table.repository.js"
+import { createNotificationService } from "../../notifications/services/notification.service.js"
 
 
 // Create Payment
@@ -25,7 +26,8 @@ export async function createPaymentService({
     invoiceId, 
     method, 
     transactionId = undefined, 
-    gatewayMetadata = {} 
+    gatewayMetadata = {},
+    recipientId = null 
 }) {
     const preCheckInvoice = await findInvoiceById(invoiceId)
 
@@ -85,9 +87,51 @@ export async function createPaymentService({
             await updateTableById(targetTableId, { status: "AVAILABLE" }, session)
         })
 
+        // Fire PAYMENT_COMPLETED notification
+        if (recipientId && createdPayment) {
+            createNotificationService({
+                restaurantId,
+                recipientId,
+                type: "PAYMENT_COMPLETED",
+                title: `Payment settled (${createdPayment.paymentNumber})`,
+                message: `Payment of \u20B9${createdPayment.amount.toFixed(2)} via ${createdPayment.method} has been completed.`,
+                data: {
+                    paymentId: createdPayment._id,
+                    paymentNumber: createdPayment.paymentNumber,
+                    invoiceId: createdPayment.invoice,
+                    orderId: createdPayment.order,
+                    amount: createdPayment.amount,
+                    method: createdPayment.method
+                }
+            }).catch((err) => {
+                console.error("⚠️ [Notification Failure] PAYMENT_COMPLETED alert skipped:", err.message)
+            })
+        }
+
         return createdPayment
 
     } catch (error) {
+        // Fire PAYMENT_FAILED notification before rethrowing the error
+        if (recipientId) {
+            createNotificationService({
+                restaurantId,
+                recipientId,
+                type: "PAYMENT_FAILED",
+                title: `Payment Failed (${preCheckInvoice.invoiceNumber || "Invoice"})`,
+                message: `Payment of ₹${preCheckInvoice.totalAmount.toFixed(2)} via ${method} failed: ${error.message || "Settlement error"}.`,
+                data: {
+                    invoiceId: preCheckInvoice._id,
+                    orderId: preCheckInvoice.order,
+                    amount: preCheckInvoice.totalAmount,
+                    method,
+                    transactionId: transactionId || null,
+                    reason: error.message || "Unknown settlement error"
+                }
+            }).catch((err) => {
+                console.error("⚠️ [Notification Failure] PAYMENT_FAILED alert skipped:", err.message)
+            })
+        }
+
         if (error instanceof ApiError) throw error
         throw ApiError.internal(
             "Failed to create payment due to a database error",
